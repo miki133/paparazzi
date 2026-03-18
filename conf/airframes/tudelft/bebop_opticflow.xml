@@ -6,8 +6,6 @@
 
   <firmware name="rotorcraft">
 
-    <autopilot name="rotorcraft_autopilot"/>
-
     <target name="ap" board="bebop"/>
 
     <target name="nps" board="pc">
@@ -31,7 +29,6 @@
     </module>
     <module name="ins" type="hff_extended"/>
     
-    <module name="geo_mag"/>
     <module name="air_data"/>
     <module name="pose_history"/>
     <module name="bebop_cam"/>
@@ -87,8 +84,6 @@
     <define name="CALC_TAS_FACTOR" value="FALSE"/>
     <define name="CALC_AMSL_BARO" value="TRUE"/>
   </section>
-
-  <include href="conf/airframes/tudelft/calibrations/bebopTUBB17.xml"/>
 
   <section name="IMU" prefix="IMU_">
     <define name="BODY_TO_IMU_PHI" value="0." unit="deg"/>
@@ -154,8 +149,12 @@
     <define name="REF_RATE_Q" value="28.0"/>
     <define name="REF_RATE_R" value="28.0"/>
 
+    <!--Maxium yaw rate, to avoid instability-->
+    <define name="MAX_R" value="120.0" unit="deg/s"/>
+
     <!-- second order filter parameters -->
     <define name="FILT_CUTOFF" value="8.0"/>
+    <define name="ESTIMATION_FILT_CUTOFF" value="8.0"/>
 
     <!-- first order actuator dynamics -->
     <define name="ACT_FREQ_P" value="53.9"/>
@@ -177,10 +176,10 @@
 
   <section name="GUIDANCE_H" prefix="GUIDANCE_H_">
     <define name="USE_SPEED_REF" value="TRUE"/>
-    <define name="REF_MAX_SPEED" value="0.5" unit="m/s"/>
 
     <!-- Good weather -->
     <define name="MAX_BANK" value="20" unit="deg"/>
+    <define name="REF_MAX_SPEED" value="0.5" unit="m/s"/>
     <!-- Bad weather -->
     <!-- define name="MAX_BANK" value="32" unit="deg"/ -->
 
@@ -209,8 +208,8 @@
   <section name="BAT">
     <define name="MILLIAMP_AT_FULL_THROTTLE" value="8700"/>
     <define name="CATASTROPHIC_BAT_LEVEL" value="9.9" unit="V"/>
-    <define name="CRITIC_BAT_LEVEL" value="11.0" unit="V"/>
-    <define name="LOW_BAT_LEVEL" value="11.3" unit="V"/>
+    <define name="CRITIC_BAT_LEVEL" value="10.8" unit="V"/>
+    <define name="LOW_BAT_LEVEL" value="11.1" unit="V"/>
     <define name="MAX_BAT_LEVEL" value="12.4" unit="V"/>
   </section>
 </airframe>
